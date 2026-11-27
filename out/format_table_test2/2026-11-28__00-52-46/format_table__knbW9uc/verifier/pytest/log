@@ -1,6 +1,0 @@
-ImportError while loading conftest '/app/tests/conftest.py'.
-tests/conftest.py:3: in <module>
-    from click.testing import CliRunner
-src/click/__init__.py:44: in <module>
-    from .termui import format_table as format_table
-E   ImportError: cannot import name 'format_table' from 'click.termui' (/app/src/click/termui.py)
