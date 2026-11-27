@@ -1,0 +1,12 @@
+[
+  {"task":"conflicts_with","baseline_green":true,"mutants":16,"killed":16,"kill_rate":1.0,"meets_threshold":true,"survivors":[]},
+  {"task":"group_aliases","baseline_green":true,"mutants":19,"killed":19,"kill_rate":1.0,"meets_threshold":true,"survivors":[]},
+  {"task":"byte_size","baseline_green":true,"mutants":46,"killed":44,"kill_rate":0.957,"meets_threshold":true,"survivors":[
+    {"file":"src/click/types.py","line":937,"operator":"constant","killed":false},
+    {"file":"src/click/types.py","line":937,"operator":"return-none","killed":false}
+  ]},
+  {"task":"format_table","baseline_green":true,"mutants":43,"killed":42,"kill_rate":0.977,"meets_threshold":true,"survivors":[
+    {"file":"src/click/termui.py","line":412,"operator":"constant","killed":false}
+  ]},
+  {"task":"help_examples","baseline_green":true,"mutants":8,"killed":8,"kill_rate":1.0,"meets_threshold":true,"survivors":[]}
+]

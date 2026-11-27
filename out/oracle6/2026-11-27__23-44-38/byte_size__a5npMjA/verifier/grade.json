@@ -1,0 +1,17 @@
+{
+ "reward": 0.0,
+ "f2p_total": 9,
+ "f2p_passed": 0,
+ "f2p_failed": [
+  "tests/test_feature_byte_size.py::test_valid_sizes_convert_to_int_bytes",
+  "tests/test_feature_byte_size.py::test_result_is_a_plain_int",
+  "tests/test_feature_byte_size.py::test_int_input_passes_through_unchanged",
+  "tests/test_feature_byte_size.py::test_invalid_sizes_fail_with_usage_error",
+  "tests/test_feature_byte_size.py::test_error_message_is_attached_to_the_option",
+  "tests/test_feature_byte_size.py::test_default_is_converted_by_the_type",
+  "tests/test_feature_byte_size.py::test_type_name_and_metavar",
+  "tests/test_feature_byte_size.py::test_works_as_argument_and_with_multiple",
+  "tests/test_feature_byte_size.py::test_exported_from_click_and_types"
+ ],
+ "regressions": []
+}

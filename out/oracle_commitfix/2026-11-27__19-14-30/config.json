@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-27__19-14-30",
+    "jobs_dir": "out\\oracle_commitfix",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\byte_size"
+        }
+    ]
+}

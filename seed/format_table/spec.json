@@ -1,0 +1,34 @@
+{
+  "id": "format_table",
+  "title": "Add click.format_table for plain-text tables",
+  "category": "output-formatting",
+  "module": "termui",
+  "difficulty": 2,
+  "summary": "CLI tools frequently print tabular data. Add `click.format_table`, a pure function that lays rows out as an aligned plain-text table and returns it as a string.",
+  "new_symbols": [
+    "format_table"
+  ],
+  "api": [
+    "`click.format_table(rows, headers=None, align=None) -> str` (also `click.termui.format_table`).",
+    "`rows`: any iterable of sequences. `headers`: optional sequence. `align`: optional sequence with `\"left\"` or `\"right\"` for each column."
+  ],
+  "behaviours": [
+    "Every cell, including headers, is converted with `str()`. Rows may be any iterable, including a generator.",
+    "Each column is as wide as its widest cell (headers included). Width is measured without ANSI styling, so styled text does not widen a column (use the same notion of terminal length that Click already uses elsewhere).",
+    "Columns are joined with exactly two spaces. Cells are padded on the right for `left` alignment (default) and on the left for `right`. Headers use their column's alignment.",
+    "If headers are given, the first output line holds the headers and the second a separator made of `-` repeated to each column width, joined with two spaces. No headers means no separator line.",
+    "Trailing whitespace is removed from every line. Lines are joined with `\\n` and the result has no trailing newline.",
+    "No rows and no headers gives `\"\"`. Headers with no rows give the header line and separator only.",
+    "Example: `format_table([[\"apple\", 3], [\"fig\", 12]], headers=[\"name\", \"qty\"])` returns an aligned table."
+  ],
+  "errors": [
+    "`ValueError(\"All rows must have the same number of columns.\")` if any row (or the headers) differs in length from the others.",
+    "`ValueError(\"align must have one entry per column.\")` if `align` has the wrong length.",
+    "`ValueError(\"Invalid alignment 'center'; expected 'left' or 'right'.\")` for any other alignment value (with that value in the message)."
+  ],
+  "edge_cases": [
+    "A header wider than every cell sets the column width.",
+    "An empty last cell leaves no trailing spaces on its line."
+  ],
+  "user_story": "CLI tools frequently print tabular data. Add `click.format_table`, a pure function that lays rows out as an aligned plain-text table and returns it as a string."
+}

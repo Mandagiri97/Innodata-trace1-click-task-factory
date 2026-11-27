@@ -1,0 +1,24 @@
+schema_version = "1.4"
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "08b803cf32eb2ae6a772c62d5da42757a897d44"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_type = "feature"
+task_id = "help_examples"
+title = "Add an example section to command help"
+category = "help-rendering"
+module = "core"
+difficulty = 2
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0

@@ -1,0 +1,30 @@
+{
+  "id": "group_aliases",
+  "title": "Add command aliases to Group",
+  "category": "command-routing",
+  "module": "core",
+  "difficulty": 3,
+  "summary": "Allow a subcommand to be reachable under alternative names, for example `tool ls` for `tool list`, and show those names in the group's help.",
+  "new_symbols": [
+    "aliases"
+  ],
+  "api": [
+    "`Group.add_command(cmd, name=None, aliases=None)`: `aliases` is an optional sequence of alternative names.",
+    "`@group.command(aliases=[...])` and `@group.group(aliases=[...])` accept the same argument and register it with `add_command`. (`aliases` is not an argument of the top-level `click.command` / `click.group`.)"
+  ],
+  "behaviours": [
+    "Invoking an alias behaves exactly as if the canonical command name had been typed: the same command runs, `ctx.invoked_subcommand` is the canonical name, and the subcommand's usage path (e.g. `Usage: tool build [OPTIONS]`) uses the canonical name.",
+    "`group.commands` still contains only canonical names.",
+    "In the group's help, a command with aliases appears as one row whose label is the canonical name followed by its aliases in registration order, comma separated: `build, b, mk Build it...`. Commands without aliases are unchanged.",
+    "A registered command name always wins over an alias with the same text, even if the command was added later.",
+    "Registration is validated before anything changes: an alias equal to the command's own name, to an already registered command name or to an already registered alias raises `ValueError(\"Alias '<alias>' is already registered.\")` and leaves the group untouched (the command is not registered, no alias of that call is registered).",
+    "Unknown names still fail with the normal `No such command` error."
+  ],
+  "errors": [
+    "`ValueError` with the message above for duplicate aliases."
+  ],
+  "edge_cases": [
+    "`add_command(other, aliases=[\"fresh\", \"b\"])` where `b` already exists registers neither `other` nor `fresh`."
+  ],
+  "user_story": "Allow a subcommand to be reachable under alternative names, for example `tool ls` for `tool list`, and show those names in the group's help."
+}

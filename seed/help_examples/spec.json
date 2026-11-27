@@ -1,0 +1,28 @@
+{
+  "id": "help_examples",
+  "title": "Add an examples section to command help",
+  "category": "help-rendering",
+  "module": "core",
+  "difficulty": 2,
+  "summary": "Let commands document usage examples that are rendered in a dedicated section of the help page.",
+  "new_symbols": [
+    "format_examples"
+  ],
+  "api": [
+    "`click.Command(..., examples=None)` (also accepted by `click.command(...)`, `click.group(...)` and `click.Group`): a sequence of strings. Stored as `Command.examples`, a `list[str]`, `[]` by default.",
+    "`Command.format_examples(ctx, formatter)`: writes the section; `format_help` calls it."
+  ],
+  "behaviours": [
+    "When `examples` is non-empty, the help page has a section headed `Examples:` with each example on its own line, indented by two spaces, in the given order.",
+    "The section comes after the options (and, for groups, after the Commands section) and before the epilog.",
+    "Examples are never re-wrapped: a long example stays on one line.",
+    "The literal text `{prog}` inside an example is replaced by the command path of the command being shown (e.g. `tool sub`). Other braces are untouched.",
+    "No examples means no section and no extra blank lines. Any sequence (list, tuple) is accepted.",
+    "`Command.to_info_dict` is unchanged (it has no `examples` key)."
+  ],
+  "errors": [],
+  "edge_cases": [
+    "For subcommand `sub` of a program invoked as `tool`, the example `{prog} --flag` is shown as `tool sub --flag`."
+  ],
+  "user_story": "Let commands document usage examples that are rendered in a dedicated section of the help page."
+}

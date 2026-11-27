@@ -1,0 +1,55 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index c3efc74..c42ba9e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3149,8 +3149,12 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
++        if isinstance(conflicts_with, str):
++            raise TypeError("'conflicts_with' must be a sequence of parameter names.")
++
+         super().__init__(
+             param_decls,
+             type=type,
+@@ -3172,6 +3176,10 @@ class Option(Parameter):
+         else:
+             prompt_text = prompt
+ 
++        #: names of parameters that must not be given on the command line
++        #: together with this option.
++        self.conflicts_with: tuple[str, ...] = tuple(conflicts_with or ())
++
+         self.prompt = prompt_text
+         self.confirmation_prompt = confirmation_prompt
+         self.prompt_required = prompt_required
+@@ -3347,6 +3355,26 @@ class Option(Parameter):
+             if self.is_flag:
+                 raise TypeError("'count' is not valid with 'is_flag'.")
+ 
++    def handle_parse_result(
++        self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
++    ) -> tuple[t.Any, list[str]]:
++        # Only values given on the command line count as a conflict, never
++        # defaults or environment variables.
++        if self.name in opts:
++            for other_name in self.conflicts_with:
++                if other_name != self.name and other_name in opts:
++                    other = next(
++                        p for p in ctx.command.get_params(ctx) if p.name == other_name
++                    )
++                    raise UsageError(
++                        _("Option {name!r} cannot be used together with {other!r}.").format(
++                            name=self.opts[0], other=other.opts[0]
++                        ),
++                        ctx=ctx,
++                    )
++
++        return super().handle_parse_result(ctx, opts, args)
++
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
+         .. versionchanged:: 8.5.0

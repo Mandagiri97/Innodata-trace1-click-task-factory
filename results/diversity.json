@@ -1,0 +1,23 @@
+{
+  "threshold": 0.35,
+  "pairwise": {
+    "byte_size|conflicts_with": 0.11,
+    "byte_size|format_table": 0.11,
+    "byte_size|group_aliases": 0.112,
+    "byte_size|help_examples": 0.106,
+    "conflicts_with|format_table": 0.105,
+    "conflicts_with|group_aliases": 0.112,
+    "conflicts_with|help_examples": 0.135,
+    "format_table|group_aliases": 0.087,
+    "format_table|help_examples": 0.121,
+    "group_aliases|help_examples": 0.163
+  },
+  "selected": [
+    "conflicts_with",
+    "group_aliases",
+    "byte_size",
+    "format_table",
+    "help_examples"
+  ],
+  "rejected": []
+}

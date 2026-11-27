@@ -1,0 +1,7 @@
+[
+  {"id":"byte_size","novel":true,"existing_symbols":[],"changelog_mentions":[],"reason":""},
+  {"id":"conflicts_with","novel":true,"existing_symbols":[],"changelog_mentions":[],"reason":""},
+  {"id":"format_table","novel":true,"existing_symbols":[],"changelog_mentions":[],"reason":""},
+  {"id":"group_aliases","novel":true,"existing_symbols":[],"changelog_mentions":["aliases"],"reason":""},
+  {"id":"help_examples","novel":true,"existing_symbols":[],"changelog_mentions":[],"reason":""}
+]

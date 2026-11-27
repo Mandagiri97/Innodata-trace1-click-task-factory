@@ -1,0 +1,44 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index c3efc74..459df0e 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1070,6 +1070,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        examples: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1092,6 +1093,7 @@ class Command:
+         self.params = params or []
+         self.help = help
+         self.epilog = epilog
++        self.examples = list(examples or ())
+         self.options_metavar = options_metavar
+         self.short_help = short_help
+         self.add_help_option = add_help_option
+@@ -1296,6 +1298,7 @@ class Command:
+         self.format_help_text(ctx, formatter)
+         self.format_arguments(ctx, formatter)
+         self.format_options(ctx, formatter)
++        self.format_examples(ctx, formatter)
+         self.format_epilog(ctx, formatter)
+ 
+     def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:
+@@ -1350,6 +1353,15 @@ class Command:
+             with formatter.indentation():
+                 formatter.write_text(epilog)
+ 
++    def format_examples(self, ctx: Context, formatter: HelpFormatter) -> None:
++        if self.examples:
++            with formatter.section(_("Examples")):
++                for example in self.examples:
++                    formatter.write(
++                        "  " + example.replace("{prog}", ctx.command_path)
++                    )
++                    formatter.write("\n")
++
+     def make_context(
+         self,
+         info_name: str | None,

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-27__23-21-24",
+    "jobs_dir": "out\\oracle4",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\byte_size"
+        }
+    ]
+}

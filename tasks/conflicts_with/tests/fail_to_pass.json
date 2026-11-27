@@ -1,0 +1,13 @@
+[
+  "tests/test_feature_conflicts_with.py::test_conflicting_options_give_usage_error",
+  "tests/test_feature_conflicts_with.py::test_error_is_independent_of_command_line_order",
+  "tests/test_feature_conflicts_with.py::test_single_options_still_work",
+  "tests/test_feature_conflicts_with.py::test_environment_value_of_other_option_is_not_a_conflict",
+  "tests/test_feature_conflicts_with.py::test_first_supplied_name_in_declared_order_is_reported",
+  "tests/test_feature_conflicts_with.py::test_both_sides_may_declare_the_conflict",
+  "tests/test_feature_conflicts_with.py::test_other_option_is_referenced_by_parameter_name_but_shown_by_its_flag",
+  "tests/test_feature_conflicts_with.py::test_unknown_names_are_ignored",
+  "tests/test_feature_conflicts_with.py::test_conflicts_with_must_not_be_a_plain_string",
+  "tests/test_feature_conflicts_with.py::test_attribute_is_a_tuple_and_defaults_to_empty",
+  "tests/test_feature_conflicts_with.py::test_conflict_error_shows_usage_and_help_hint"
+]

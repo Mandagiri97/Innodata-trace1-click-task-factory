@@ -1,0 +1,13 @@
+[
+  "tests/test_feature_format_table.py::test_basic_table_with_headers",
+  "tests/test_feature_format_table.py::test_right_alignment_applies_to_headers_and_cells",
+  "tests/test_feature_format_table.py::test_without_headers_there_is_no_separator_line",
+  "tests/test_feature_format_table.py::test_cells_are_converted_with_str_and_rows_may_be_any_iterable",
+  "tests/test_feature_format_table.py::test_trailing_whitespace_is_stripped_and_no_trailing_newline",
+  "tests/test_feature_format_table.py::test_empty_inputs",
+  "tests/test_feature_format_table.py::test_header_wider_than_cells_sets_the_width",
+  "tests/test_feature_format_table.py::test_ansi_styling_does_not_count_towards_width",
+  "tests/test_feature_format_table.py::test_row_length_mismatch_raises_value_error",
+  "tests/test_feature_format_table.py::test_align_validation",
+  "tests/test_feature_format_table.py::test_exported_in_click_and_termui"
+]

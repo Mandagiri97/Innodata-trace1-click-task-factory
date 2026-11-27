@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\byte_size"
+    },
+    "trial_name": "byte_size__UXd9qMc",
+    "trials_dir": "out\\oracle\\2026-11-27__17-56-37",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "531ec2ba-a7b7-49f1-b9d2-1ad6fc7cf19b"
+}

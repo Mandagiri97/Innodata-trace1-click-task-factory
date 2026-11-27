@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\byte_size"
+    },
+    "trial_name": "byte_size__cCRHSQa",
+    "trials_dir": "out\\oracle_commitfix\\2026-11-27__19-14-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "18389077-b487-4c4f-ad08-f9bd61154148"
+}

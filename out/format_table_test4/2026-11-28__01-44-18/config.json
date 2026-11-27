@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-11-28__01-44-18",
+    "jobs_dir": "out\\format_table_test4",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\format_table"
+        }
+    ]
+}

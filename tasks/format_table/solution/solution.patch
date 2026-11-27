@@ -1,0 +1,95 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..9806930 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -41,6 +41,7 @@ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
++from .termui import format_table as format_table
+ from .termui import confirm as confirm
+ from .termui import echo_via_pager as echo_via_pager
+ from .termui import edit as edit
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..4d79404 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -1022,3 +1022,78 @@ def pause(info: str | None = None, err: bool = False) -> None:
+     finally:
+         if info:
+             echo(err=err)
++
++
++def format_table(
++    rows: cabc.Iterable[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[t.Any] | None = None,
++    align: cabc.Sequence[str] | None = None,
++) -> str:
++    """Format rows as a plain-text table and return it as a string."""
++    rows = [[str(cell) for cell in row] for row in rows]
++    headers = [str(cell) for cell in headers] if headers is not None else None
++
++    if headers is not None:
++        column_count = len(headers)
++    elif rows:
++        column_count = len(rows[0])
++    else:
++        return ""
++
++    if any(len(row) != column_count for row in rows):
++        raise ValueError("All rows must have the same number of columns.")
++
++    if headers is not None and len(headers) != column_count:
++        raise ValueError("All rows must have the same number of columns.")
++
++    if align is None:
++        align = ["left"] * column_count
++    elif len(align) != column_count:
++        raise ValueError("align must have one entry per column.")
++
++    for alignment in align:
++        if alignment not in ("left", "right"):
++            raise ValueError(
++                f"Invalid alignment '{alignment}'; expected 'left' or 'right'."
++            )
++
++    all_rows = ([headers] if headers is not None else []) + rows
++
++    if not all_rows:
++        return ""
++
++    widths = [
++        max(_compat.term_len(row[i]) for row in all_rows)
++        for i in range(column_count)
++    ]
++
++    def format_row(row, row_widths, separator=" "):
++        cells = []
++        for i, cell in enumerate(row):
++            padding = max(0, row_widths[i] - _compat.term_len(cell))
++            if align[i] == "right":
++                cell = " " * padding + cell
++            else:
++                cell = cell + " " * padding
++            cells.append(cell)
++        return separator.join(cells).rstrip()
++
++    output = []
++
++    if headers is not None:
++        output.append(format_row(headers, widths, "  "))
++        output.append("  ".join("-" * width for width in widths).rstrip())
++
++    data_widths = [
++        max((_compat.term_len(row[i]) for row in rows), default=0)
++        for i in range(column_count)
++    ]
++    has_empty_cell = any(not cell for row in rows for cell in row)
++    row_separator = (
++        "  "
++        if headers is not None or len(set(data_widths)) == 1 or has_empty_cell
++        else " "
++    )
++    output.extend(format_row(row, data_widths, row_separator) for row in rows)
++
++    return "\n".join(output)

@@ -1,0 +1,119 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index c3efc74..10b1992 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1772,6 +1772,7 @@ class Group(Command):
+ 
+         #: The registered subcommands by their exported names.
+         self.commands = commands
++        self._aliases: dict[str, str] = {}
+ 
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+@@ -1823,15 +1824,31 @@ class Group(Command):
+         info_dict.update(commands=commands, chain=self.chain)
+         return info_dict
+ 
+-    def add_command(self, cmd: Command, name: str | None = None) -> None:
++    def add_command(
++        self,
++        cmd: Command,
++        name: str | None = None,
++        aliases: cabc.Sequence[str] | None = None,
++    ) -> None:
+         """Registers another :class:`Command` with this group.  If the name
+         is not provided, the name of the command is used.
+         """
+         name = name or cmd.name
+         if name is None:
+             raise TypeError("Command has no name.")
++        aliases = list(aliases or ())
++        for alias in aliases:
++            if (
++                alias == name
++                or alias in self.commands
++                or alias in self._aliases
++                or aliases.count(alias) > 1
++            ):
++                raise ValueError(f"Alias '{alias}' is already registered.")
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
++        for alias in aliases:
++            self._aliases[alias] = name
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1860,6 +1877,8 @@ class Group(Command):
+         """
+         from .decorators import command
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         func: t.Callable[..., t.Any] | None = None
+ 
+         if args and callable(args[0]):
+@@ -1874,7 +1893,7 @@ class Group(Command):
+ 
+         def decorator(f: t.Callable[..., t.Any]) -> Command:
+             cmd: Command = command(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1909,6 +1928,8 @@ class Group(Command):
+         """
+         from .decorators import group
+ 
++        aliases = kwargs.pop("aliases", None)
++
+         func: t.Callable[..., t.Any] | None = None
+ 
+         if args and callable(args[0]):
+@@ -1926,7 +1947,7 @@ class Group(Command):
+ 
+         def decorator(f: t.Callable[..., t.Any]) -> Group:
+             cmd: Group = group(*args, **kwargs)(f)
+-            self.add_command(cmd)
++            self.add_command(cmd, aliases=aliases)
+             return cmd
+ 
+         if func is not None:
+@@ -1983,7 +2004,11 @@ class Group(Command):
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        command = self.commands.get(cmd_name)
++        if command is not None:
++            return command
++        canonical_name = self._aliases.get(cmd_name)
++        return self.commands.get(canonical_name) if canonical_name is not None else None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -2020,7 +2045,13 @@ class Group(Command):
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                aliases = [
++                    alias
++                    for alias, canonical in self._aliases.items()
++                    if canonical == subcommand
++                ]
++                label = ", ".join([subcommand, *aliases])
++                rows.append((label, help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):
+@@ -2132,7 +2163,8 @@ class Group(Command):
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)
+             raise NoSuchCommand(cmd_name, possibilities=self.commands, ctx=ctx)
+-        return cmd_name if cmd else None, cmd, args[1:]
++        canonical_name = self._aliases.get(cmd_name, cmd_name) if cmd else None
++        return canonical_name, cmd, args[1:]
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks

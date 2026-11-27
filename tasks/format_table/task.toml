@@ -1,0 +1,24 @@
+schema_version = "1.4"
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_type = "feature"
+task_id = "format_table"
+title = "Add click.format_table for plain-text tables"
+category = "output-formatting"
+module = "termui"
+difficulty = 2
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0

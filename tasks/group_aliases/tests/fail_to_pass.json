@@ -1,0 +1,12 @@
+[
+  "tests/test_feature_group_aliases.py::test_aliases_run_the_same_command",
+  "tests/test_feature_group_aliases.py::test_add_command_accepts_aliases",
+  "tests/test_feature_group_aliases.py::test_invoked_subcommand_is_the_canonical_name",
+  "tests/test_feature_group_aliases.py::test_help_lists_command_with_its_aliases_in_one_row",
+  "tests/test_feature_group_aliases.py::test_usage_path_uses_the_canonical_name",
+  "tests/test_feature_group_aliases.py::test_duplicate_alias_is_rejected_without_partial_registration",
+  "tests/test_feature_group_aliases.py::test_alias_equal_to_existing_command_or_own_name_is_rejected",
+  "tests/test_feature_group_aliases.py::test_registered_command_name_wins_over_an_alias",
+  "tests/test_feature_group_aliases.py::test_nested_group_decorator_supports_aliases",
+  "tests/test_feature_group_aliases.py::test_unknown_names_still_fail_normally"
+]

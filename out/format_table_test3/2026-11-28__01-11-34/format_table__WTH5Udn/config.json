@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\format_table"
+    },
+    "trial_name": "format_table__WTH5Udn",
+    "trials_dir": "out\\format_table_test3\\2026-11-28__01-11-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "7348126c-b404-4b8e-b1fc-307304218a7c"
+}

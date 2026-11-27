@@ -1,0 +1,16 @@
+FROM __IMAGE__
+
+ENV PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git \
+ && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Repository at the recorded base commit (all existing tests pass here).
+RUN git clone __REPO_URL__ . \
+ && git checkout --quiet __BASE_COMMIT__ \
+ && test "$(git rev-parse HEAD)" = "__BASE_COMMIT__"
+
+RUN pip install --no-cache-dir -e . pytest

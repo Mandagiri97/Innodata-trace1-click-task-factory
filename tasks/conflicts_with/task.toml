@@ -1,0 +1,24 @@
+schema_version = "1.4"
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "08b803cf32ceb2a06a772c62d5da42757a897d44"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_type = "feature"
+task_id = "conflicts_with"
+title = "Add a conflicts_woth to Option for mutually exclusive options"
+category = "parameter-rules"
+module = "core"
+difficulty = 3
+
+[verifier]
+timeout_sec = 900.0
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0

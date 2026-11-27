@@ -1,0 +1,17 @@
+.venv/
+.env
+work/
+__pycache__/
+*.pyc
+results/.llm_cache/
+results/harbor/
+.venv/
+**/.venv/
+.pytest_cache/
+**/.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.env
+**/.env
+work/click/.git-backup/

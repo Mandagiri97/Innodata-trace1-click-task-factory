@@ -1,0 +1,96 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2399bb3 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -54,6 +54,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index 5d11e9f..80e7446 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -2,8 +2,10 @@ from __future__ import annotations
+ 
+ import abc
+ import collections.abc as cabc
++import decimal
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -878,6 +880,68 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         return "UUID"
+ 
+ 
++class ByteSize(ParamType[int]):
++    """Converts a human-readable size such as ``10KB`` or ``1.5MiB`` to an
++    integer number of bytes.
++
++    Units are case-insensitive. ``B``, ``KB``, ``MB``, ``GB`` and ``TB`` are
++    decimal (powers of 1000); ``KiB``, ``MiB``, ``GiB`` and ``TiB`` are binary
++    (powers of 1024). A bare number means bytes. Whitespace between the
++    number and the unit is allowed. The number may be a decimal, but the
++    resulting byte count must be a whole number.
++    """
++
++    name = "bytes"
++
++    _UNITS: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "kb": 1000,
++        "mb": 1000**2,
++        "gb": 1000**3,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++
++    _PATTERN: t.ClassVar[re.Pattern[str]] = re.compile(
++        r"(?P<number>\d+(?:\.\d+)?)\s*(?P<unit>[a-z]*)", re.IGNORECASE
++    )
++
++    def convert(
++        self, value: int | str, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        if isinstance(value, int) and not isinstance(value, bool):
++            return value
++
++        text = str(value).strip()
++        match = self._PATTERN.fullmatch(text)
++        factor = self._UNITS.get(match.group("unit").lower()) if match else None
++
++        if match is None or factor is None:
++            self.fail(
++                _("{value!r} is not a valid byte size.").format(value=text),
++                param,
++                ctx,
++            )
++
++        size = decimal.Decimal(match.group("number")) * factor
++
++        if size != size.to_integral_value():
++            self.fail(
++                _("{value!r} is not a valid byte size.").format(value=text),
++                param,
++                ctx,
++            )
++
++        return int(size)
++
++    def __repr__(self) -> str:
++        return "BYTE_SIZE"
++
++
+ class FileInfoDict(ParamTypeInfoDict):
+     mode: str
+     encoding: str | None

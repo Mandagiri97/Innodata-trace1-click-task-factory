@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "out\\oracle6",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks\\byte_size"
+        }
+    ]
+}
