@@ -1,6 +1,6 @@
 ﻿# Harbor verification: format_table
 
-Verified on 2026-11-28 using the restored full pass-to-pass test list and a task image with `less` installed.
+Verified on 2026-11-28 using the restored `pass_to_pass.json` list from the full Click suite (620 IDs, including 23 pager tests) and a task image with `less` installed.
 
 | Run | Reward | Feature tests | Regressions |
 | --- | ---: | ---: | ---: |
