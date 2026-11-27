@@ -14,18 +14,17 @@ diff --git a/src/click/types.py b/src/click/types.py
 index 5d11e9f..80e7446 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
-@@ -2,8 +2,10 @@ from __future__ import annotations
+@@ -2,8 +2,9 @@ from __future__ import annotations
  
  import abc
  import collections.abc as cabc
-+import decimal
  import enum
  import os
 +import re
  import stat
  import sys
  import typing as t
-@@ -878,6 +880,68 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+@@ -878,6 +880,70 @@ class UUIDParameterType(ParamType[uuid.UUID]):
          return "UUID"
  
  
@@ -75,6 +74,8 @@ index 5d11e9f..80e7446 100644
 +                param,
 +                ctx,
 +            )
++
++        import decimal
 +
 +        size = decimal.Decimal(match.group("number")) * factor
 +
