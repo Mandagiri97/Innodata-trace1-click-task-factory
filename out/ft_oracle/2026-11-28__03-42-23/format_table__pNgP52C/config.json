@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks\\format_table"
+    },
+    "trial_name": "format_table__pNgP52C",
+    "trials_dir": "out\\ft_oracle\\2026-11-28__03-42-23",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8d3ceaae-9cb7-4d95-a034-05835e383c9c"
+}
