@@ -1,6 +1,6 @@
 # click-task-factory
 
-A self-verifying task factory: every task is proven by nop/oracle checks and mutation testing before it ships.
+A task factory for generating and validating Click feature tasks. This repository contains five packaged tasks, with local feature-test coverage and recorded Harbor verification for `format_table`.
 
 Innodata AI Hackathon, Track 1. Reads `pallets/click` at one fixed commit and produces 5 distinct feature-development task packages in Harbor 0.25.x format (`instruction.md`, `solution/`, `tests/`, `environment/Dockerfile`, `task.toml`).
 
@@ -8,7 +8,7 @@ Base commit (`base_commit` in every `task.toml`): `08b803cf32ceb2ae6a772c62d5da4
 
 ## Status
 
-This tree was regenerated from screenshots. `grade.py`, `Dockerfile.tmpl` and `mini_pytest.py` are transcribed as shown; the other modules are written to the same structure. The `seed/<id>/solution.patch` and `seed/<id>/tests/test_feature_<id>.py` files are **placeholders**: paste the real reference patch and feature tests, then run the quickstart. `tests/test_factory.py` (9 tests) passes offline.
+The five task packages and their seed patches and feature tests are present in this repository. Feature tests for all five tasks passed locally. Harbor verification is recorded for `format_table`: three Oracle runs each passed all 11 feature tests with reward `1.0` and no regressions. A `nop` run correctly rejected the empty solution with reward `0.0`. The grade files and run summary are in [`results/harbor_format_table/`](results/harbor_format_table/). The other four tasks are locally verified only and are not claimed as Harbor-verified.
 
 ## Quickstart (macOS/Linux, Docker running, Python 3.11+)
 
